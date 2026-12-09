@@ -20,21 +20,7 @@ HAL도 CMSIS 헤더도 쓰지 않습니다. 필요한 레지스터를 [main.h](S
 
 ## 0. 전체 흐름 한눈에 보기
 
-```
- 버튼 누름 ─▶ PF13 0→1 (상승 에지)
-               │
-               ▼
-        EXTI13 인터럽트 발생 ─▶ EXTI15_10_IRQHandler()
-                                  · 펜딩 비트 지우기
-                                  · isWaiting = 1, lastTime = 지금 시각
-               │
-               ▼  (채터링으로 에지가 여러 번 와도 lastTime만 계속 갱신됨)
-        SysTick 1ms마다 ─▶ SysTick_Handler()
-                              · ms_ticks++
-                              · Button_Process()
-                                  └ 마지막 에지 후 20ms 지났고
-                                    PF13이 여전히 1이면 → LED 토글
-```
+![버튼 인터럽트 → SysTick 디바운스 → LED 토글 흐름도](docs/images/flow.png)
 
 `main()`은 설정만 하고 `for(;;);`에서 아무것도 안 합니다. **모든 동작은 인터럽트 안에서** 일어납니다.
 
