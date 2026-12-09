@@ -34,7 +34,7 @@ HAL도 CMSIS 헤더도 쓰지 않습니다. 필요한 레지스터를 [main.h](S
 |---|---|
 | STM32F429I-DISC1 보드 | 부트캠프 지급 보드 |
 | USB 케이블 (Mini-B) | 보드 위쪽 **CN1 (ST-LINK)** 포트에 연결. 충전 전용 케이블은 안 됨 |
-| LED 1개 + 저항 220~330Ω | PF12에 연결 |
+| LED 1개 + 저항 220Ω (220~330Ω) | PF12에 연결 |
 | 택트 스위치(버튼) 1개 | PF13에 연결 |
 | 브레드보드, 점퍼선 | 암-수(F-M) 점퍼선이 편함 |
 | VS Code + STM32Cube for VS Code | CMake/Ninja 툴체인과 `STM32_Programmer_CLI`를 설치해 줌 |
@@ -46,12 +46,9 @@ HAL도 CMSIS 헤더도 쓰지 않습니다. 필요한 레지스터를 [main.h](S
 
 보드 양옆의 확장 헤더(**P1, P2**)에 핀 이름이 실크로 인쇄되어 있습니다. `PF12`, `PF13`, `3V`, `GND`를 찾아서 연결합니다.
 
-```
-  [LED]                                   [버튼]
-
-  PF12 ──[ 330Ω ]──▶|── GND               3V ──[ 버튼 ]── PF13
-               (긴 다리 +)  (짧은 다리 −)                  (내부 Pull-Down 사용)
-```
+| LED (PF12) | 버튼 (PF13) |
+|:---:|:---:|
+| <img src="docs/images/circuit-led.png" width="380" alt="PF12 → 220Ω → LED → GND"> | <img src="docs/images/circuit-button.png" width="380" alt="3V → 버튼 → PF13"> |
 
 | 연결 | 설명 |
 |---|---|
