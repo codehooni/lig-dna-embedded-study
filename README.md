@@ -42,6 +42,7 @@ LIG D&A 부트캠프 임베디드 스터디에서 진행한 STM32 실습 모음�
 | [pull-up-pull-down](pull-up-pull-down/) | 버튼 입력(PF13)을 읽어 LED(PF12) 제어, 입력값을 시리얼로 출력 | GPIO 입력 / 풀업·풀다운 저항, `printf` → USART3 |
 | [UART](UART/) | USART6(PG14, 9600bps)으로 `'A'` 송신. HAL 코드를 레지스터까지 따라가 RM0390 기준으로 정리하고, HAL 없이 레지스터 주소에 직접 써서 동작하도록 옮김 | RCC / GPIO AF / USART BRR·CR1·SR 레지스터 |
 | [GPIOandInterrupt](GPIOandInterrupt/) | 버튼(PF13) 인터럽트로 LED(PF12) 토글, SysTick 1ms 타이머로 디바운스. **STM32F429I-DISC1** | GPIO / EXTI / SYSCFG / NVIC / SysTick 레지스터 직접 제어 |
+| [TIMER_PWM](TIMER_PWM/) | TIM2 1kHz PWM으로 LED(PA5) 밝기를 서서히 어둡게·밝게 반복. **STM32F429I-DISC1** | GPIO AF / TIM2 PSC·ARR·CCR1·CCMR1·SR 레지스터 직접 제어 |
 
 ## 이전 실습 보드 문서 (NUCLEO-F446ZE)
 
