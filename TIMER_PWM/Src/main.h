@@ -77,6 +77,3 @@ typedef struct {
 #define GPIOAEN          PIN(0)
 #define TIM2EN           PIN(0)
 #define LED_PIN          5
-
-// Functions
-static void Wait_Period(void);
