@@ -47,6 +47,7 @@ VS Code에서 버튼으로 새 프로젝트 생성, 빌드, 굽기, 디버깅, �
 | [UART](UART/) | USART6(PG14, 9600bps)으로 `'A'` 송신. HAL 코드를 레지스터까지 따라가 RM0390 기준으로 정리하고, HAL 없이 레지스터 주소에 직접 써서 동작하도록 옮김 | RCC / GPIO AF / USART BRR·CR1·SR 레지스터 |
 | [GPIOandInterrupt](GPIOandInterrupt/) | 버튼(PF13) 인터럽트로 LED(PF12) 토글, SysTick 1ms 타이머로 디바운스. **STM32F429I-DISC1** | GPIO / EXTI / SYSCFG / NVIC / SysTick 레지스터 직접 제어 |
 | [TIMER_PWM](TIMER_PWM/) | TIM2 1kHz PWM으로 LED(PA5) 밝기를 서서히 어둡게·밝게 반복. **STM32F429I-DISC1** | GPIO AF / TIM2 PSC·ARR·CCR1·CCMR1·SR 레지스터 직접 제어 |
+| [DMA](DMA/) | DMA2로 배열 4개를 메모리 → 메모리 복사하고 전송 완료 인터럽트로 확인. **STM32F429I-DISC1** | DMA2 스트림 CR·NDTR·PAR·M0AR·FCR / LIFCR / NVIC 레지스터 직접 제어 |
 
 ## 이전 실습 보드 문서 (NUCLEO-F446ZE)
 
